@@ -22,8 +22,6 @@ namespace Blackout
         public void Run(PrototypeView view, Board board)
         {
 
-            int testevitoria = 0;
-
             //Show the instructions of the game to the user at the beginning of the game.
             view.ShowGameInstructions();
 
@@ -81,6 +79,7 @@ namespace Blackout
             //Receive the board that was created
             list = board.GetBoardOfCells();
 
+            //Numeor de jogos feitos
             int numeroDeJogadas = 0;
            
             //While where the program's core runs
@@ -90,14 +89,15 @@ namespace Blackout
             {
                 //Show the board.
                 view.ShowCellsGrid(list);
-                Console.WriteLine($"Numero de jogadas feitas: {numeroDeJogadas}");
 
+                //Cria os Scores (Class e array)
                 Score scor = new Score();
-
                 int[] scores = new int[4];
 
-                scores = scor.PegaScoresScore(numeroDeJogadas);
+                //O scores toma o valor dos scores do documento
+                scores = scor.PegaScoresScore();
 
+                //Mostra o highscore
                 view.MostraHighScor(scores, dificulty);
                 
 
@@ -157,26 +157,7 @@ namespace Blackout
                         } 
                     }
 
-                    if(testevitoria == 2)
-                    {
-                        //Show the board.
-                        view.ShowCellsGrid(list);
 
-                        scores = scor.ComparaScores(dificulty, numeroDeJogadas, scores);
-
-                        scor.MudaScores(scores);
-
-                        view.MostraHighScor(scores, dificulty);
-
-                        //Show the victory message.
-                        view.ShowVictoryMensage();
-
-                        //show the exit message.
-                        view.ShowExitMensage();
-                    }
-
-                    testevitoria = testevitoria +1;
-                    
                     //Encrementa em 1 o numero de jogadas feitas
                     numeroDeJogadas = numeroDeJogadas + 1;
 
@@ -187,10 +168,13 @@ namespace Blackout
                         //Show the board.
                         view.ShowCellsGrid(list);
 
+                        //O scores toma o valor dos 3 valores mais altos
                         scores = scor.ComparaScores(dificulty, numeroDeJogadas, scores);
 
+                        //Muda o documento para os novos scores
                         scor.MudaScores(scores);
 
+                        //Mostra novamente o melhor score
                         view.MostraHighScor(scores, dificulty);
 
                         //Show the victory message.
